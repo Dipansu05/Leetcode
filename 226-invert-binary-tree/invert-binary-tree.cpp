@@ -13,9 +13,15 @@ class Solution {
 public:
     TreeNode* invertTree(TreeNode* root) {
         if(root==nullptr) return root;
-        swap(root->left,root->right);
-        if(root->left!=nullptr) invertTree(root->left);
-        if(root->right!=nullptr) invertTree(root->right);
+        stack<TreeNode*> s;
+        s.push(root);
+        while(!s.empty()){
+            TreeNode* node=s.top();
+            s.pop();
+            swap(node->left, node->right);
+            if(node->left) s.push(node->left);
+            if(node->right) s.push(node->right);
+        }
         return root;
     }
 };
