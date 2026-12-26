@@ -1,21 +1,10 @@
 class Solution {
 public:
-    int flipLights(int n, int presses) {
-        set<string> states;
-        for(int mask=0;mask<16;++mask){
-        int ones = __builtin_popcount(mask);
-        if(presses<ones || (presses-ones)%2!=0) continue;
-        string s(n, '1');
-        for(int i=0;i<n;i++){
-            int flips=0;
-            if(mask & 1) flips++;
-            if((mask & 2) && (i%2==1)) flips++;
-            if((mask & 4) && (i%2==0)) flips++;
-            if((mask & 8) && (i%3==0)) flips++;
-            if(flips%2) s[i]='0';
-        }
-        states.insert(s);
-        }
-        return states.size();
+    int flipLights(int n, int m) {
+        if(m==0 || n==0) return 1;
+        if(n==1) return 2;
+        if(n==2) return m==1? 3:4;
+        if(m==1) return 4;
+        return m==2 ? 7:8;
     }
 };
