@@ -7,20 +7,19 @@
 class Solution:
     def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
         res = []
-
         q = deque()
         q.append(root)
 
         while q:
-            qLen = len(q)
-            level = []
-            for i in range(qLen):
-                node = q.popleft()
+            vec = []
+            qlen=len(q)
+            for i in range(qlen):
+                node=q.popleft()
                 if node:
-                    level.append(node.val)
+                    vec.append(node.val)
                     q.append(node.left)
                     q.append(node.right)
-            if level:
-                res.append(level)
+            if vec:
+                res.append(vec)
 
         return res
