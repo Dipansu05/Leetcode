@@ -11,17 +11,18 @@
  */
 class Solution {
 public:
-    void dfs(TreeNode* root, int &count, int val){
-        if(!root) return;
-        if(val<=root->val) count++;
-        val=max(val, root->val);
-        dfs(root->left, count, val);
-        dfs(root->right, count, val);
-
-    }
     int goodNodes(TreeNode* root) {
-        int count{0};
-        dfs(root, count, root->val);
-        return count;
+        int res=0;
+        queue<pair<TreeNode*, int>> q;
+        q.push({root, -INT_MAX});
+        while(!q.empty()){
+            auto[node, maxval]=q.front();
+            q.pop();
+            if(node->val>=maxval) res++;
+            if(node->left) q.push({node->left, max(maxval, node->val)});
+            if(node->right) q.push({node->right, max(maxval, node->val)});
+            
+        }
+        return res;
     }
 };
