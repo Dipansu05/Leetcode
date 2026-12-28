@@ -11,29 +11,15 @@
  */
 class Solution {
 public:
+    vector<int> res;
     vector<int> rightSideView(TreeNode* root) {
-        vector<int> res;
-        if (!root) return res;
-
-        queue<TreeNode*> q;
-        q.push(root);
-
-        while (!q.empty()) {
-            vector<int> level;
-
-            for (int i = q.size(); i > 0; i--) {
-                TreeNode* node = q.front();
-                q.pop();
-                if (node) {
-                    level.push_back(node->val);
-                    q.push(node->left);
-                    q.push(node->right);
-                }
-            }
-            if (!level.empty()) {
-                res.push_back(level[level.size()-1]);
-            }
-        }
+        dfs(root, 0);
         return res;
+    }
+    void dfs(TreeNode* root, int depth){
+        if(!root) return;
+        if(depth==res.size()) res.push_back(root->val);
+        dfs(root->right, depth+1);
+        dfs(root->left, depth+1);
     }
 };
