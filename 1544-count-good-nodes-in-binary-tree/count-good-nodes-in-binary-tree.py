@@ -6,20 +6,19 @@
 #         self.right = right
 class Solution:
     def goodNodes(self, root: TreeNode) -> int:
-        
-        def dfs(root, val):
-            if not root:
-                return 0
+        res=0
+        q=deque()
+        q.append((root, -float('inf')))
 
-            count = 0
+        while q:
+            node, maxval=q.popleft()
+            if node.val >= maxval:
+                res += 1
 
-            if root.val>=val:
-                count += 1
+            if node.left:
+                q.append((node.left, max(maxval,node.val)))
 
-            val=max(val, root.val)
-            count += dfs(root.left, val)
-            count += dfs(root.right, val)
+            if node.right:
+                q.append((node.right, max(maxval,node.val)))
 
-            return count
-
-        return dfs(root, root.val)
+        return res
